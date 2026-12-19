@@ -1,8 +1,27 @@
+from permissions import require_roles
+from flask import g
+
+import os
 from flask import Flask, jsonify
 from db import get_db_connection
 from mysql.connector import Error
+from auth import auth_bp
 
 app = Flask(__name__)
+
+secret_key = os.getenv("SECRET_KEY")
+
+if not secret_key:
+    raise RuntimeError("SECRET_KEY is not configured")
+
+app.config.update(
+    SECRET_KEY=secret_key,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=False
+)
+
+app.register_blueprint(auth_bp)
 
 
 # API 1: Backend health check
@@ -16,6 +35,7 @@ def home():
 
 # API 2: Retrieve all equipment
 @app.route("/api/equipment", methods=["GET"])
+@require_roles("student", "sports_admin", "system_admin")
 def get_equipment():
 
     connection = None
@@ -58,6 +78,36 @@ def get_equipment():
 
         if connection is not None:
             connection.close()
+
+
+@app.route("/api/student/test", methods=["GET"])
+@require_roles("student")
+def student_test():
+
+    return jsonify({
+        "message": "Student access granted",
+        "user": g.current_user
+    }), 200
+
+
+@app.route("/api/admin/test", methods=["GET"])
+@require_roles("sports_admin", "system_admin")
+def admin_test():
+
+    return jsonify({
+        "message": "Admin access granted",
+        "user": g.current_user
+    }), 200
+
+
+@app.route("/api/system-admin/test", methods=["GET"])
+@require_roles("system_admin")
+def system_admin_test():
+
+    return jsonify({
+        "message": "System admin access granted",
+        "user": g.current_user
+    }), 200
 
 
 if __name__ == "__main__":
