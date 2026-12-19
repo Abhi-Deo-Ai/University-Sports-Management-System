@@ -9,6 +9,8 @@ from auth import auth_bp
 
 from equipment import equipment_bp
 
+from borrowings import borrowing_bp
+
 app = Flask(__name__)
 
 secret_key = os.getenv("SECRET_KEY")
@@ -25,6 +27,7 @@ app.config.update(
 
 app.register_blueprint(auth_bp)
 app.register_blueprint(equipment_bp)
+app.register_blueprint(borrowing_bp)
 
 
 # API 1: Backend health check
