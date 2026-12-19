@@ -7,6 +7,8 @@ from db import get_db_connection
 from mysql.connector import Error
 from auth import auth_bp
 
+from equipment import equipment_bp
+
 app = Flask(__name__)
 
 secret_key = os.getenv("SECRET_KEY")
@@ -22,6 +24,7 @@ app.config.update(
 )
 
 app.register_blueprint(auth_bp)
+app.register_blueprint(equipment_bp)
 
 
 # API 1: Backend health check
