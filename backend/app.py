@@ -1,3 +1,8 @@
+from events import events_bp
+from notices import notices_bp
+from dashboard import dashboard_bp
+from usms_web import web_bp
+
 from permissions import require_roles
 from flask import g
 
@@ -28,6 +33,10 @@ app.config.update(
 app.register_blueprint(auth_bp)
 app.register_blueprint(equipment_bp)
 app.register_blueprint(borrowing_bp)
+app.register_blueprint(events_bp)
+app.register_blueprint(notices_bp)
+app.register_blueprint(dashboard_bp)
+app.register_blueprint(web_bp)
 
 
 # API 1: Backend health check

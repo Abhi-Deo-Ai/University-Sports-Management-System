@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USMS | University Sports Management</title>
+  <link rel="stylesheet" href="/app-assets/styles.css">
+  <script defer src="/app-assets/app.js"></script>
+</head>
+<body>
+  <div id="auth" class="auth-layout" hidden>
+    <section class="auth-hero">
+      <div class="brand"><span class="brand-mark">U</span> USMS</div>
+      <div><p class="eyebrow">UNIVERSITY SPORTS</p><h1>Get in the game.</h1><p>Borrow equipment, join events and manage your campus sports experience in one place.</p></div>
+      <div class="court" aria-hidden="true"><span></span><i></i><b></b></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <p class="eyebrow">SPORTS PORTAL</p>
+        <h2 id="auth-heading">Welcome back</h2>
+        <p id="auth-subtitle" class="muted">Sign in to your university sports account.</p>
+        <div id="auth-error" class="alert error" role="alert" hidden></div>
+        <form id="auth-form">
+          <div id="register-fields" hidden>
+            <label>Full name<input name="full_name" maxlength="100" autocomplete="name"></label>
+            <label>Department<select name="department_id" id="department"><option value="">Select department</option></select></label>
+          </div>
+          <label>Email<input name="email" type="email" required autocomplete="email" maxlength="255" placeholder="you@example.com"></label>
+          <label>Password<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+          <button class="primary full" id="auth-submit" type="submit">Sign in</button>
+        </form>
+        <p class="switch-auth"><span id="auth-prompt">New student?</span> <button class="link" id="auth-toggle">Create account</button></p>
+      </div>
+    </section>
+  </div>
+
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">U</span> <div>USMS<small>Sports management</small></div></div>
+      <nav id="nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom"><span id="role-label" class="role-label"></span><button id="logout" class="logout">Sign out ↗</button></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">CAMPUS SPORTS PORTAL</p><h1 id="page-title">Dashboard</h1></div>
+        <div id="user-chip" class="user-chip"></div>
+      </header>
+      <section id="flash" role="status" class="alert" hidden></section>
+      <section id="content" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="loading" class="boot">Loading USMS…</div>
+  <dialog id="editor">
+    <form id="editor-form">
+      <div class="dialog-head"><h2 id="editor-title"></h2><button type="button" class="icon-button" id="close-editor" aria-label="Close">×</button></div>
+      <div id="editor-error" class="alert error" hidden></div>
+      <div id="editor-fields"></div>
+      <div class="dialog-actions"><button class="secondary" type="button" id="cancel-editor">Cancel</button><button class="primary" type="submit" id="save-editor">Save</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
