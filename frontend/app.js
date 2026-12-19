@@ -15,6 +15,7 @@ const pages = [
 ];
 async function api(path, method="GET", body) {
   const options = {method,credentials:"same-origin",headers:{"Accept":"application/json"}};
+  options.headers["X-USMS-Request"] = "1";
   if(method !== "GET"){options.headers["Content-Type"]="application/json"; options.body=JSON.stringify(body ?? {});}
   const res = await fetch("/api"+path,options);
   const data = await res.json().catch(()=>({message:"Unexpected server response"}));

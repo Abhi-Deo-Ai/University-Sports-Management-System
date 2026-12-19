@@ -2,6 +2,7 @@ from events import events_bp
 from notices import notices_bp
 from dashboard import dashboard_bp
 from usms_web import web_bp
+from flask import request
 
 from permissions import require_roles
 from flask import g
@@ -125,5 +126,51 @@ def system_admin_test():
     }), 200
 
 
+@app.before_request
+def protect_api_requests():
+
+    if request.path.startswith("/api/") and request.method in (
+        "POST", "PUT", "PATCH", "DELETE"
+    ):
+
+        if request.headers.get("X-USMS-Request") != "1":
+            return jsonify({
+                "message": "Invalid request header"
+            }), 403
+
+        origin = request.headers.get("Origin")
+
+        if origin and origin not in (
+            "http://127.0.0.1:5000",
+            "http://localhost:5000"
+        ):
+            return jsonify({
+                "message": "Cross-origin request forbidden"
+            }), 403
+
+
+@app.before_request
+def protect_api_requests():
+
+    if request.path.startswith("/api/") and request.method in (
+        "POST", "PUT", "PATCH", "DELETE"
+    ):
+
+        if request.headers.get("X-USMS-Request") != "1":
+            return jsonify({
+                "message": "Invalid request header"
+            }), 403
+
+        origin = request.headers.get("Origin")
+
+        if origin and origin not in (
+            "http://127.0.0.1:5000",
+            "http://localhost:5000"
+        ):
+            return jsonify({
+                "message": "Cross-origin request forbidden"
+            }), 403
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)
